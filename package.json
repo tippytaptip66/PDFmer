@@ -1,0 +1,19 @@
+{
+  "name": "ilovepdf-chrome-extension",
+  "version": "1.0.0",
+  "description": "100% client-side PDF manipulation Chrome Extension (Manifest V3) inspired by iLovePDF",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/pdf-tools.test.mjs"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.10.38"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "PDFCraft - Local PDF Tools",
+  "version": "1.0.0",
+  "description": "Merge, split, compress, rotate, organize, watermark, and convert PDFs 100% locally in your browser.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "PDFCraft - Open PDF Tools",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": []
+}

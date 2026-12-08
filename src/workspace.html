@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDFCraft — Local PDF Studio</title>
+  <link rel="stylesheet" href="workspace.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#home" id="brand-home-link" class="brand" title="All PDF Tools">
+        <span class="brand-text">PDF</span>
+        <span class="brand-heart" aria-hidden="true">♥</span>
+        <span class="brand-text">CRAFT</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary tools">
+        <button class="nav-link" data-tool="merge" type="button">MERGE PDF</button>
+        <button class="nav-link" data-tool="split" type="button">SPLIT PDF</button>
+        <button class="nav-link" data-tool="compress" type="button">COMPRESS PDF</button>
+        <button class="nav-link" data-tool="organize" type="button">ORGANIZE PDF</button>
+        <button class="nav-link" data-tool="pdf-to-jpg" type="button">PDF TO JPG</button>
+        <button class="nav-link" id="nav-all-tools" type="button">ALL PDF TOOLS</button>
+      </nav>
+
+      <div class="topbar-right">
+        <span class="local-pill" title="All PDF processing runs locally in your browser">
+          <span class="local-dot"></span>
+          100% Local
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main">
+    <!-- HOME / ALL TOOLS GRID -->
+    <section id="home-view" class="home-view">
+      <div class="hero">
+        <div class="hero-accent" aria-hidden="true"></div>
+        <h1>Every tool you need to work with PDFs, 100% locally</h1>
+        <p>
+          Merge, split, compress, organize, rotate, watermark, and convert PDFs directly inside Chrome.
+          Zero server uploads — your files stay private on your device.
+        </p>
+      </div>
+
+      <div id="category-pills" class="category-pills" role="tablist" aria-label="Tool categories"></div>
+      <div id="tools-grid" class="tools-grid"></div>
+    </section>
+
+    <!-- ACTIVE TOOL WORKSPACE -->
+    <section id="tool-view" class="tool-view hidden">
+      <input id="file-input" type="file" hidden />
+
+      <!-- STAGE 1: DROPZONE -->
+      <div id="dropzone-stage" class="dropzone-stage">
+        <div class="tool-header-text">
+          <h1 id="tool-heading"></h1>
+          <h2 id="tool-subtitle"></h2>
+        </div>
+
+        <div class="dropzone-actions">
+          <button id="select-files-btn" class="cta-btn" type="button"></button>
+        </div>
+        <p id="drop-hint" class="drop-hint"></p>
+      </div>
+
+      <!-- STAGE 2: EDITOR + SIDEBAR -->
+      <div id="editor-stage" class="editor-stage hidden">
+        <div class="canvas-pane">
+          <div id="canvas-toolbar" class="canvas-toolbar">
+            <div class="toolbar-left">
+              <span id="file-summary" class="file-summary"></span>
+            </div>
+            <div class="toolbar-right">
+              <button id="sort-az-btn" class="ghost-btn hidden" type="button" title="Sort A-Z">Sort A–Z</button>
+              <button id="sort-za-btn" class="ghost-btn hidden" type="button" title="Sort Z-A">Sort Z–A</button>
+              <button id="add-more-btn" class="secondary-btn hidden" type="button">+ Add files</button>
+              <button id="clear-files-btn" class="ghost-btn" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div id="items-container" class="items-container"></div>
+        </div>
+
+        <aside class="options-sidebar">
+          <div class="sidebar-header">
+            <h3 id="sidebar-title">Options</h3>
+          </div>
+          <div id="options-body" class="options-body"></div>
+          <div id="error-box" class="error-box hidden" role="alert"></div>
+          <div class="sidebar-footer">
+            <button id="process-btn" class="cta-btn cta-full" type="button">Process</button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- STAGE 3: DOWNLOAD RESULT -->
+      <div id="result-stage" class="result-stage hidden">
+        <div class="result-card">
+          <div class="result-badge">✓ Done</div>
+          <h2 id="result-heading">Your PDF is ready!</h2>
+          <p id="result-details" class="result-details"></p>
+          <div class="result-actions">
+            <button id="download-btn" class="cta-btn" type="button">Download</button>
+          </div>
+          <div class="result-secondary">
+            <button id="restart-tool-btn" class="ghost-btn" type="button">Process another file</button>
+            <button id="back-home-btn" class="ghost-btn" type="button">All PDF Tools</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>PDFCraft Chrome Extension • 100% Client-Side PDF Processing</span>
+  </footer>
+
+  <script type="module" src="workspace.js"></script>
+</body>
+</html>
